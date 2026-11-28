@@ -23,12 +23,12 @@ def _cargarLinea(red, linea, nombres,tiempos):
         red.agregarConexion(est1,est2,linea,tiempos[i])
         est1 = est2
 
-def construirred():
+def construirred(tiempo_transbordo=2):
     red = Red()
     _cargarLinea(red,'L1',nombres1, tiempos1)
     _cargarLinea(red,'L2',nombres2, tiempos2)
     _cargarLinea(red,'L3',nombres3, tiempos3)
-    red.agregarTrasbordo(Estacion('CUAUHTÉMOC'), 'L1', 'L2', 4)
-    red.agregarTrasbordo(Estacion('FÉLIX U. GÓMEZ'), 'L1', 'L3', 4)
-    red.agregarTrasbordo(Estacion('GENERAL I. ZARAGOZA'), 'L2', 'L3', 4)
+    red.agregarTrasbordo(Estacion('CUAUHTÉMOC'), 'L1', 'L2', tiempo_transbordo)
+    red.agregarTrasbordo(Estacion('FÉLIX U. GÓMEZ'), 'L1', 'L3', tiempo_transbordo)
+    red.agregarTrasbordo(Estacion('GENERAL I. ZARAGOZA'), 'L2', 'L3', tiempo_transbordo)
     return red

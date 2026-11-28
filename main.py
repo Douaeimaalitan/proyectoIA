@@ -65,6 +65,7 @@ boton_calcular = ventana.findChild(QPushButton, "boton_Calcular")
 boton_limpiar = ventana.findChild( QPushButton, "boton_Limpiar")
 est_origen = ventana.findChild(QComboBox, "est_Origen")
 est_destino = ventana.findChild(QComboBox, "est_Destino")
+combo_criterio= ventana.findChild(QComboBox,"boton_Criterio")
 result = ventana.findChild(QTextEdit, "txt_Resultado")
 
 def calcular_ruta():
@@ -76,13 +77,27 @@ def calcular_ruta():
     if (origen == destino):
         result.setPlainText("Coincide el destino con el origen")
         return
-    o = Estacion(origen)
-    d = Estacion(destino)
-    ruta, tiempo = a_estrella(o, d, red, h)
-    result.setPlainText(f"Origen: {origen}\n"   f"Destino: {destino}\n\n"
-        f"Ruta: {' -> '.join(str(e) for e in ruta)}\n\n"   f"Tiempo: {tiempo} minutos")
+    o = Estacion(origen.upper())
+    d = Estacion(destino.upper())
+    if combo_criterio.currentText()== "Menos transbordos":
+        ruta,coste=a_estrella(o,d,red_transbordos,h)
+        num_transb= int(coste // PENALIZACION)
+        tiempo = coste - num_transb *(PENALIZACION - TIEMPO_TRANSBORDO)
+    else:
+        ruta, tiempo = a_estrella(o, d, red, h)
+        num_transb= None
+    if ruta is None:
+        result.setPlainText("No hay ruta entre esas estaciones")
+        return
+    texto_result= (f"Origen: {origen}\nDestino: {destino}\n\n"
+                   f"Ruta: {' -> '.join(str(estacion).title() for estacion in ruta)}\n\n"
+                   f"Tiempo: {tiempo} minutos")
+    if num_transb is not None:
+        texto_result += f"\nTransbordos: {num_transb}"
+    result.setPlainText(texto_result)
+    
 #rellenamos los botones
-nombres_est = list(estaciones.values())
+nombres_est = [n.title() for n in estaciones.values()]
 nombres_est.sort()
 est_origen.clear()
 est_destino.clear()
@@ -107,7 +122,7 @@ class ReceptorBotones(QObject):
         boton = self.sender() #sender permite saber que componente ha provocado una accion
         nombre_boton = boton.objectName()
         nombre_estacion = estaciones[nombre_boton]
-        seleccionar_estacion(nombre_estacion)
+        seleccionar_estacion(nombre_estacion.title())
 
 recep = ReceptorBotones()
 for nombre_boton in estaciones:
@@ -123,7 +138,10 @@ def limpiar():
 boton_calcular.clicked.connect(calcular_ruta)
 boton_limpiar.clicked.connect(limpiar)
 #iniciamos red
-red = construirred()
+TIEMPO_TRANSBORDO=2
+PENALIZACION=1000
+red = construirred(TIEMPO_TRANSBORDO)
+red_transbordos=construirred(PENALIZACION)
 coords_prueba = {
     Estacion(nombre): (0, 0)
     for nombre in estaciones.values()

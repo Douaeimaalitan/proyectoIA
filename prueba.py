@@ -19,8 +19,8 @@ print()
 # 2. Rutas con resultado conocido (tiempos de 3 min y transbordo de 4)
 casos = [
     ("TALLERES", "EXPOSICIÓN", 54),                  # solo L1, 18 tramos
-    ("SENDERO", "TALLERES", 61),                      # L2 -> Cuauhtémoc -> L1
-    ("HOSPITAL METROPOLITANO", "SENDERO", 53),        # L3 -> Félix -> L1 -> Cuauhtémoc -> L2
+    ("SENDERO", "TALLERES", 59),                      # L2 -> Cuauhtémoc -> L1
+    ("HOSPITAL METROPOLITANO", "SENDERO", 49),        # L3 -> Félix -> L1 -> Cuauhtémoc -> L2
     ("MITRAS", "MITRAS", 0),                          # origen = destino
 ]
 
