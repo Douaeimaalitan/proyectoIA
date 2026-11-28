@@ -16,13 +16,9 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
     g[inicio]=0
     h_inicio= h.funcionH(origen,destino)
 
-    heapq.heappush(abiertos, (h_inicio, h_inicio, next (contador),0,inicio))
+    heapq.heappush(abiertos, (h_inicio, h_inicio, next(contador), inicio))
     while abiertos:
-        f_actual, h_actual, _, coste_actual, actual = heapq.heappop(abiertos)
-        if coste_actual > g[actual]:
-            continue
-        if actual in cerrados:
-            continue
+        f_actual, h_actual, _, actual = heapq.heappop(abiertos)
         
         if actual[0] == destino:
             ruta = _reconstruir_camino(padres, actual)
@@ -53,7 +49,7 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
                 valor_h = h.funcionH(extremo, destino)
                 f = peso + valor_h
 
-                heapq.heappush(abiertos, (f, valor_h, next(contador), peso, vecino))
+                heapq.heappush(abiertos, (f, valor_h, next(contador), vecino))
                 cerrados.discard(vecino)
                 #Este es el 7.2 per se, que lo hago con dos funciones extra que sino es muy largo
                 if estaba_en_cerrados:
