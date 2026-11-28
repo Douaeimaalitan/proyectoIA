@@ -1,5 +1,6 @@
 import sys 
 from pathlib import Path
+from red_init import construirred
 from red_monterrey.estacion import Estacion
 from red_monterrey.red import Red
 from red_monterrey.heuristica import Heuristica
@@ -17,44 +18,47 @@ if not fich.open(QFile.ReadOnly):
 ventana = QUiLoader().load(fich)
 fich.close()
 #cargamos estaciones
-estaciones = { "boton_Talleres": "Talleres",
-    "boton_SanBernabe": "San Bernabé",
-    "boton_UnidadModelo": "Unidad Modelo",
-    "boton_Aztlan": "Aztlán",
-    "boton_Penitenciaria": "Penitenciaría",
-    "boton_AlfonsoReyes": "Alfonso Reyes",
-    "boton_Mitras": "Mitras",
-    "boton_SimonBolivar": "Simón Bolívar",
-    "boton_Hospital": "Hospital",
-    "boton_Edison": "Edison",
-    "boton_Central": "Central",
-    "boton_Cuauhtemoc": "Cuauhtémoc",
-    "boton_DelGolfo": "Del Golfo",
-    "boton_FelixUGomez": "Félix U. Gómez",
-    "boton_YGriega": "Y Griega",
-    "boton_ParqueFundidora": "Parque Fundidora",
-    "boton_EloyCavazos": "Eloy Cavazos",
-    "boton_LerdoDeTejeda": "Lerdo de Tejeda",
-    "boton_Exposicion": "Exposición",
-    "boton_Sendero": "Sendero",
-    "boton_SantiagoTapia": "Santiago Tapia",
-    "boton_SanNicolas": "San Nicolás",
-    "boton_Anahuac": "Anáhuac",
-    "boton_Universidad": "Universidad",
-    "boton_NinosHeroes": "Niños Héroes",
-    "boton_Regina": "Regina",
-    "boton_GralAnaya": "General Anaya",
-    "boton_Alameda": "Alameda",
-    "boton_Fundadores": "Fundadores",
-    "boton_PadreMier": "Padre Mier",
-    "boton_GralIZaragoza": "General I. Zaragoza",
-    "boton_SantaLucia": "Santa Lucía",
-    "boton_ColObrera": "Colonia Obrera",
-    "boton_Metalurgicos": "Metalúrgicos",
-    "boton_ColModerna": "Colonia Moderna",
-    "boton_RuizCortines": "Ruiz Cortines",
-    "boton_LosAngeles": "Los Ángeles",
-    "boton_HospitalMetropolitano": "Hospital Metropolitano"}
+
+estaciones = {
+    "boton_Talleres": "TALLERES",
+    "boton_SanBernabe": "SAN BERNABÉ",
+    "boton_UnidadModelo": "UNIDAD MODELO",
+    "boton_Aztlan": "AZTLÁN",
+    "boton_Penitenciaria": "PENITENCIARÍA",
+    "boton_AlfonsoReyes": "ALFONSO REYES",
+    "boton_Mitras": "MITRAS",
+    "boton_SimonBolivar": "SIMÓN BOLÍVAR",
+    "boton_Hospital": "HOSPITAL",
+    "boton_Edison": "EDISON",
+    "boton_Central": "CENTRAL",
+    "boton_Cuauhtemoc": "CUAUHTÉMOC",
+    "boton_DelGolfo": "DEL GOLFO",
+    "boton_FelixUGomez": "FÉLIX U. GÓMEZ",
+    "boton_YGriega": "Y GRIEGA",
+    "boton_ParqueFundidora": "PARQUE FUNDIDORA",
+    "boton_EloyCavazos": "ELOY CAVAZOS",
+    "boton_LerdoDeTejeda": "LERDO DE TEJEDA",
+    "boton_Exposicion": "EXPOSICIÓN",
+    "boton_Sendero": "SENDERO",
+    "boton_SantiagoTapia": "SANTIAGO TAPIA",
+    "boton_SanNicolas": "SAN NICOLÁS",
+    "boton_Anahuac": "ANÁHUAC",
+    "boton_Universidad": "UNIVERSIDAD",
+    "boton_NinosHeroes": "NIÑOS HÉROES",
+    "boton_Regina": "REGINA",
+    "boton_GralAnaya": "GENERAL ANAYA",
+    "boton_Alameda": "ALAMEDA",
+    "boton_Fundadores": "FUNDADORES",
+    "boton_PadreMier": "PADRE MIER",
+    "boton_GralIZaragoza": "GENERAL I. ZARAGOZA",
+    "boton_SantaLucia": "SANTA LUCÍA",
+    "boton_ColObrera": "COLONIA OBRERA",
+    "boton_Metalurgicos": "METALÚRGICOS",
+    "boton_ColModerna": "COLONIA MODERNA",
+    "boton_RuizCortines": "RUIZ CORTINES",
+    "boton_LosAngeles": "LOS ÁNGELES",
+    "boton_HospitalMetropolitano": "HOSPITAL METROPOLITANO"
+}
 
 #conectamos componentes
 boton_calcular = ventana.findChild(QPushButton, "boton_Calcular")
@@ -71,10 +75,12 @@ def calcular_ruta():
     destino = est_destino.currentText()
     if (origen == destino):
         result.setPlainText("Coincide el destino con el origen")
-    else: 
-        result.setPlainText(f"Origen: {origen}\n" 
-        f"Destino: {destino}\n")
-
+        return
+    o = Estacion(origen)
+    d = Estacion(destino)
+    ruta, tiempo = a_estrella(o, d, red, h)
+    result.setPlainText(f"Origen: {origen}\n"   f"Destino: {destino}\n\n"
+        f"Ruta: {' -> '.join(str(e) for e in ruta)}\n\n"   f"Tiempo: {tiempo} minutos")
 #rellenamos los botones
 nombres_est = list(estaciones.values())
 nombres_est.sort()
@@ -116,30 +122,14 @@ def limpiar():
 #
 boton_calcular.clicked.connect(calcular_ruta)
 boton_limpiar.clicked.connect(limpiar)
-# mostramos interfaz
-# Prueba temporal del algoritmo A*
-a = Estacion("A")
-b = Estacion("B")
-c = Estacion("C")
-
-red = Red()
-
-red.agregarConexion(a, b, "L1", 4)
-red.agregarConexion(b, c, "L1", 4)
-red.agregarConexion(a, c, "L1", 15)
-coords_de_prueba = {
-    a: (0, 0),
-    b: (4, 0),
-    c: (8, 0)
+#iniciamos red
+red = construirred()
+coords_prueba = {
+    Estacion(nombre): (0, 0)
+    for nombre in estaciones.values()
 }
-h = Heuristica(coords_de_prueba, vel_max = 1.0)
+h = Heuristica(coords_prueba, vel_max=1.0)
 
-#h.agregarH(a, c, 0)
-#h.agregarH(b, c, 0)
 
-ruta, tiempo = a_estrella(a, c, red, h)
-
-print("Ruta:", " -> ".join(str(e) for e in ruta))
-print("Tiempo:", tiempo, "minutos")
 ventana.show()
 sys.exit(app.exec())
