@@ -11,7 +11,7 @@ from red_monterrey.heuristica import Heuristica
 #            Douae Imaalitan
 #            Samuel Muñoz-Guerra Gomez
 #            Gonzalo Aroca Alvarez-Palencia
-# Contiene el algoritmo completo de busqueda de grafos de la red de Monterrey
+# Contiene el algoritmo completo de busqueda de grafos de la red de Monterrey, asi como las funciones auxiliares
 
 # Algoritmo A*(origen, destino, red, h)
 def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica):
@@ -66,6 +66,8 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
                 if estaba_en_cerrados:
                     _actualizar_descendientes(vecino, g, padres, hijos, red, abiertos, cerrados,
                                               contador,destino, h)
+                # Paso 8: como es una cola de prioridad, se ordena con O(1)
+                # Paso 9: se vuelve al paso 3
     return None, float("inf") # En el caso en el que no se encontro el camino: None con coste infinito
 
 # Funcion para reconstruir el camino
