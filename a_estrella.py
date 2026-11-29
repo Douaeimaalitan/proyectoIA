@@ -5,8 +5,8 @@ from red_monterrey.conexion import Conexion
 from red_monterrey.red import Red
 from red_monterrey.heuristica import Heuristica
 
-# Archivo: a_estrella.py. 
-# Grupo 117: Santiago Perez Dos Anjos
+# Archivo: a_estrella.py
+# Grupo 117: Santiago Perez Dos Anjos (Coordinador)
 #            Laura Maria Perez Nuñez
 #            Douae Imaalitan
 #            Samuel Muñoz-Guerra Gomez
