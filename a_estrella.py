@@ -97,8 +97,7 @@ def _coste_directo(padre_estado, hijo_estado, red):
 
 # Funcion recorre uno a uno los descendientes de nodo_raiz y actualiza su coste si es menor que el anterior,
 # y si es así, añade a los descendientes a la pila para seguir comprobando sus descendentes, así recursivamente.
-def _actualizar_descendientes(nodo_raiz, g, padres, hijos, red, abiertos, cerrados,
-                              contador,destino, h):
+def _actualizar_descendientes(nodo_raiz, g, padres, hijos, red, abiertos, cerrados, contador, destino, h):
     pila = list(hijos.get(nodo_raiz, ())) # Hijos del nodo que ha cambiado el coste
     while pila: # Hasta que la pila este vacia, se ejecuta
         desc = pila.pop() # Se obtiene uno de los hijos y su padre
