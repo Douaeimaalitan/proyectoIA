@@ -40,7 +40,7 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
             tiempo = conexion.tiempo
             vecino = (extremo, linea) # El posible nuevo estado
             peso=g[actual] + tiempo # Nuevo posible coste
-            if actual[1] is not None and linea != actual[1]: # Si no es origen ni la linea de la conexion es distinta, sumamos el trasbordo
+            if actual[1] is not None and linea != actual[1]: # Si no es origen y la linea de la conexion es distinta, sumamos el trasbordo
                 clave= (actual[0], actual[1], linea)
                 peso= peso+ red.trasbordos[clave]
 
