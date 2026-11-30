@@ -5,7 +5,7 @@
 #            Samuel Muñoz-Guerra Gomez
 #            Gonzalo Aroca Alvarez-Palencia
 #            Daniela Arango Montes
-# Contiene la clase Estacion. Contiene su propio nombre.
+# Contiene la clase Estacion. Contiene su propio nombre
 
 class Estacion:
     def __init__(self, nombre : str): # Recibe el nombre de la estacion
