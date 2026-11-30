@@ -2183,6 +2183,105 @@ max-height: 1px;</string>
      <enum>Qt::Orientation::Horizontal</enum>
     </property>
    </widget>
+   <widget class="QPushButton" name="leyenda_linea1">
+    <property name="geometry">
+     <rect>
+      <x>1050</x>
+      <y>40</y>
+      <width>16</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: rgb(255, 225, 50);
+border: 1px  solid black;
+border-radius: 15px;
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="leyenda_linea2">
+    <property name="geometry">
+     <rect>
+      <x>1050</x>
+      <y>70</y>
+      <width>16</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: rgb(127, 211, 96);
+border: 1px  solid black;
+border-radius: 15px;
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="leyenda_linea3">
+    <property name="geometry">
+     <rect>
+      <x>1050</x>
+      <y>100</y>
+      <width>16</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: rgb(255, 92, 25);
+border: 1px  solid black;
+border-radius: 15px;
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_39">
+    <property name="geometry">
+     <rect>
+      <x>1080</x>
+      <y>40</y>
+      <width>58</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Línea 1</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_40">
+    <property name="geometry">
+     <rect>
+      <x>1080</x>
+      <y>70</y>
+      <width>58</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Línea 2</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_41">
+    <property name="geometry">
+     <rect>
+      <x>1080</x>
+      <y>100</y>
+      <width>58</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Línea 3</string>
+    </property>
+   </widget>
    <zorder>MapaMetro</zorder>
    <zorder>label</zorder>
    <zorder>label_2</zorder>
@@ -2312,6 +2411,12 @@ max-height: 1px;</string>
    <zorder>boton_LosAngeles</zorder>
    <zorder>boton_HospitalMetropolitano</zorder>
    <zorder>boton_SanBernabe</zorder>
+   <zorder>leyenda_linea1</zorder>
+   <zorder>leyenda_linea2</zorder>
+   <zorder>leyenda_linea3</zorder>
+   <zorder>label_39</zorder>
+   <zorder>label_40</zorder>
+   <zorder>label_41</zorder>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
