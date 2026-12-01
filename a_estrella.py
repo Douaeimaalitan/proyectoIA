@@ -11,7 +11,7 @@ from red_monterrey.heuristica import Heuristica
 #            Douae Imaalitan
 #            Samuel Muñoz-Guerra Gomez
 #            Gonzalo Aroca Alvarez-Palencia
-# Contiene el algoritmo completo de busqueda de grafos de la red de Monterrey
+# Contiene el algoritmo completo de busqueda de grafos de la red de Monterrey, asi como las funciones auxiliares
 
 # Algoritmo A*(origen, destino, red, h)
 def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica):
@@ -40,7 +40,7 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
             tiempo = conexion.tiempo
             vecino = (extremo, linea) # El posible nuevo estado
             peso=g[actual] + tiempo # Nuevo posible coste
-            if actual[1] is not None and linea != actual[1]: # Si no es origen ni la linea de la conexion es distinta, sumamos el trasbordo
+            if actual[1] is not None and linea != actual[1]: # Si no es origen y la linea de la conexion es distinta, sumamos el trasbordo
                 clave= (actual[0], actual[1], linea)
                 peso= peso+ red.trasbordos[clave]
 
@@ -64,8 +64,9 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
                 cerrados.discard(vecino) # Se elimina el estado que esta desactualizado
                 # Paso 7.2: si el descendiente esta cerrado, se actualiza todos sus descendientes
                 if estaba_en_cerrados:
-                    _actualizar_descendientes(vecino, g, padres, hijos, red, abiertos, cerrados,
-                                              contador,destino, h)
+                    _actualizar_descendientes(vecino, g, padres, hijos, red, abiertos, cerrados, contador, destino, h)
+                # Paso 8: como es una cola de prioridad, se ordena de menor a mayor
+                # Paso 9: se vuelve al paso 3
     return None, float("inf") # En el caso en el que no se encontro el camino: None con coste infinito
 
 # Funcion para reconstruir el camino
@@ -95,8 +96,7 @@ def _coste_directo(padre_estado, hijo_estado, red):
 
 # Funcion recorre uno a uno los descendientes de nodo_raiz y actualiza su coste si es menor que el anterior,
 # y si es así, añade a los descendientes a la pila para seguir comprobando sus descendentes, así recursivamente.
-def _actualizar_descendientes(nodo_raiz, g, padres, hijos, red, abiertos, cerrados,
-                              contador,destino, h):
+def _actualizar_descendientes(nodo_raiz, g, padres, hijos, red, abiertos, cerrados, contador, destino, h):
     pila = list(hijos.get(nodo_raiz, ())) # Hijos del nodo que ha cambiado el coste
     while pila: # Hasta que la pila este vacia, se ejecuta
         desc = pila.pop() # Se obtiene uno de los hijos y su padre
