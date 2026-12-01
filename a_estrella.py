@@ -64,8 +64,7 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
                 cerrados.discard(vecino) # Se elimina el estado que esta desactualizado
                 # Paso 7.2: si el descendiente esta cerrado, se actualiza todos sus descendientes
                 if estaba_en_cerrados:
-                    _actualizar_descendientes(vecino, g, padres, hijos, red, abiertos, cerrados,
-                                              contador,destino, h)
+                    _actualizar_descendientes(vecino, g, padres, hijos, red, abiertos, cerrados, contador, destino, h)
                 # Paso 8: como es una cola de prioridad, se ordena de menor a mayor
                 # Paso 9: se vuelve al paso 3
     return None, float("inf") # En el caso en el que no se encontro el camino: None con coste infinito
