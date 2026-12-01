@@ -3,7 +3,8 @@ from pathlib import Path
 from red_init import construirred
 from red_monterrey.estacion import Estacion
 from red_monterrey.red import Red
-from red_monterrey.heuristica import Heuristica
+from red_monterrey.heuristica import Heuristica, calcular_vel_max
+from coordenadas import COORDENADAS
 from a_estrella import a_estrella
 from PySide6.QtWidgets import (QApplication, QComboBox, QPushButton, QTextEdit)
 from PySide6.QtUiTools import QUiLoader
@@ -142,11 +143,8 @@ TIEMPO_TRANSBORDO=2
 PENALIZACION=1000
 red = construirred(TIEMPO_TRANSBORDO)
 red_transbordos=construirred(PENALIZACION)
-coords_prueba = {
-    Estacion(nombre): (0, 0)
-    for nombre in estaciones.values()
-}
-h = Heuristica(coords_prueba, vel_max=1.0)
+
+h = Heuristica(COORDENADAS, calcular_vel_max(red, COORDENADAS))
 
 
 ventana.show()
