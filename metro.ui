@@ -1414,11 +1414,6 @@ border-radius: 15px;
       <string>Menos transbordos</string>
      </property>
     </item>
-    <item>
-     <property name="text">
-      <string>Menos distancia</string>
-     </property>
-    </item>
    </widget>
    <widget class="QCheckBox" name="chkAccesible">
     <property name="geometry">
