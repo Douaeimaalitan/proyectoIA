@@ -108,6 +108,7 @@ def _actualizar_descendientes(nodo_raiz, g, padres, hijos, red, abiertos, cerrad
             g[desc] = nuevo_g
             h_desc = h.funcionH(desc[0], destino)
             f_desc = nuevo_g + h_desc
-            heapq.heappush(abiertos, (f_desc, h_desc, next(contador), desc))
-            cerrados.discard(desc)
-            pila.extend(hijos.get(desc, ())) #Seguimos explorando descendientes
+
+            heapq.heappush(abiertos, (f_desc, h_desc, next(contador), desc)) # Se pone en abiertos (s ereabre el nodo actualizado)
+            cerrados.discard(desc) # Se olvida del nodo que ya no sirve
+            pila.extend(hijos.get(desc, ())) # Seguimos explorando descendientes (se añade los descendientes, si es que hay)
