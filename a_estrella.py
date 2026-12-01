@@ -66,7 +66,7 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
                 if estaba_en_cerrados:
                     _actualizar_descendientes(vecino, g, padres, hijos, red, abiertos, cerrados,
                                               contador,destino, h)
-                # Paso 8: como es una cola de prioridad, se ordena con O(1)
+                # Paso 8: como es una cola de prioridad, se ordena de menor a mayor
                 # Paso 9: se vuelve al paso 3
     return None, float("inf") # En el caso en el que no se encontro el camino: None con coste infinito
 
