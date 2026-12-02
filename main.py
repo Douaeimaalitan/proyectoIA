@@ -21,11 +21,11 @@ from PySide6.QtCore import (QFile, QObject)
 
 app = QApplication(sys.argv)
 
-# Cargamos interfaz
+# Cargamos la interfaz, que en nuestro caso, se llama metro.ui
 ruta_mapa = Path(__file__).resolve().parent / "metro.ui"
 fich = QFile(str(ruta_mapa))
 
-# Case ERROR: no se pudo abrir fichero
+# Si el fichero no se encuentra, es un error
 if not fich.open(QFile.ReadOnly): 
     raise RuntimeError("No se pudo abrir fichero")
 ventana = QUiLoader().load(fich)
@@ -73,7 +73,7 @@ estaciones = {
     "boton_HospitalMetropolitano" : "HOSPITAL METROPOLITANO"
 }
 
-# Conectamos componentes
+# Conectamos componentes de los botones
 boton_calcular = ventana.findChild(QPushButton, "boton_Calcular")
 boton_limpiar = ventana.findChild(QPushButton, "boton_Limpiar")
 est_origen = ventana.findChild(QComboBox, "est_Origen")
@@ -83,49 +83,47 @@ result = ventana.findChild(QTextEdit, "txt_Resultado")
 
 # Funcion calcular la ruta. Se ejecuta el algoritmo A*
 def calcular_ruta():
-    # Case: origen o destino no seleccionado
+    # Si no se ha seleccionado el origen o el destino, se reinicia
     if (est_origen.currentIndex() == 0 or est_destino.currentIndex() == 0):
         result.setPlainText("Selecciona origen y destino.")
         return
     origen = est_origen.currentText()
     destino = est_destino.currentText()
     
-    # Case: origen y destino coinciden
+    # Si el origen y el destino son el mismo, se muestra por pantalla
     if (origen == destino):
         result.setPlainText("Coincide el destino con el origen.")
         return
     o = Estacion(origen.upper())
     d = Estacion(destino.upper())
     
-    # General case: calculamos ruta con A*
+    # Si no se cumple ninguna de las dos, ponemos las variables
     
-    # Case: calculamos ruta con A* por transbordos
+    # Si se ha seleccionado menos transbordos, se realiza el calculo de la penalizacion y del numero de trasbordos
     if combo_criterio.currentText() == "Menos transbordos":
-        ruta,coste = a_estrella(o,d,red_transbordos,h)
+        ruta,coste = a_estrella(o, d, red_transbordos, h)
         num_transb = int(coste // PENALIZACION)
-        tiempo = coste - num_transb *(PENALIZACION - TIEMPO_TRANSBORDO)
+        tiempo = coste - num_transb * (PENALIZACION - TIEMPO_TRANSBORDO)
         
-    # Case: calculamos ruta con A* por tiempo
+    # Si no es asi, el tiempo menor por defecto
     else:
         ruta, tiempo = a_estrella(o, d, red, h)
         num_transb = None
         
-    # Case: no hay ruta entre origen y destino
+    # Si no existe la ruta, se avisa
     if ruta is None:
         result.setPlainText("No hay ruta entre esas estaciones.")
         return
     
-    # Mostrar resultado
-    texto_result= (f"Origen: {origen}\nDestino: {destino}\n\n"
-                   f"Ruta: {' -> '.join(str(estacion).title() for estacion in ruta)}\n\n"
-                   f"Tiempo: {tiempo} minutos.")
+    # Se muestra el resultado obtenido
+    texto_result= (f"Origen: {origen}\nDestino: {destino}\n\n" f"Ruta: {' -> '.join(str(estacion).title() for estacion in ruta)}\n\n" f"Tiempo: {tiempo} minutos.\n")
     
-    # Case: si se calculo por transbordos, mostramos el numero de transbordos
+    # Si se uso la version de menos trasbordos, se añade el numero al texto
     if num_transb is not None:
-        texto_result += f"\nTransbordos: {num_transb}"
+        texto_result += f"Transbordos: {num_transb}"
     result.setPlainText(texto_result)
     
-# Rellenamos los botones
+# Rellenamos los botones para cada estacion
 nombres_est = [n.title() for n in estaciones.values()]
 nombres_est.sort()
 
@@ -150,15 +148,15 @@ def seleccionar_estacion(est):
         est_origen.setCurrentText(est)
         est_destino.setCurrentIndex(0)
 
-# Clase ReceptorBotones. Permite configurar la pulsasion de botones con sender
+# Clase ReceptorBotones. Permite configurar la accion de botones con sender
 class ReceptorBotones(QObject):
     def pulsar_boton(self):
-        boton = self.sender() #sender permite saber que componente ha provocado una accion
+        boton = self.sender() # Sender permite saber que componente ha provocado una accion
         nombre_boton = boton.objectName()
         nombre_estacion = estaciones[nombre_boton]
         seleccionar_estacion(nombre_estacion.title())
 
-# Configuramos el receptor
+# Configuramos el receptor 
 recep = ReceptorBotones()
 for nombre_boton in estaciones:
     boton = ventana.findChild(QPushButton, nombre_boton)
