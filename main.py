@@ -16,7 +16,7 @@ app         = QApplication(sys.argv)
 ruta_mapa   = Path(__file__).resolve().parent / "metro.ui"
 fich        = QFile(str(ruta_mapa))
 
-# Case ERROR
+# Case ERROR: no se pudo abrir fichero
 if not fich.open(QFile.ReadOnly): raise RuntimeError("No se pudo abrir fichero")
 ventana = QUiLoader().load(fich)
 fich.close()

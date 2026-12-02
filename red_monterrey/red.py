@@ -3,18 +3,19 @@ from .estacion import Estacion
 
 class Red:
     def __init__(self):
-        self.estaciones = set()
-        self.conexiones = {}
-        self.trasbordos= {}
+        self.estaciones     = set()
+        self.conexiones     = {}
+        self.trasbordos     = {}
 
     def agregarEstacion(self, estacion):
         self.estaciones.add(estacion)
-        if estacion not in self.conexiones:
-            self.conexiones[estacion] = set()
+        
+        #Case: si la estacion no tiene conexiones, inicializamos su conjunto de conexiones
+        if estacion not in self.conexiones: self.conexiones[estacion] = set()
 
     def agregarConexion(self, est1 : Estacion, est2 : Estacion, linea : str, tiempo : float):
         if not isinstance(tiempo, (int,float)) or tiempo <= 0:
-            raise ValueError(f"Tiempo suministrado debe ser positivo, no {tiempo!r}")
+            raise ValueError(f"Tiempo suministrado debe ser positivo, no {tiempo}")
         self.agregarEstacion(est1)
         self.agregarEstacion(est2)
         self.conexiones[est1].add(Conexion(est1, est2, linea, tiempo))
