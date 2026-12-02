@@ -1,14 +1,14 @@
 import sys 
-from pathlib import Path
-from red_init import construirred
-from red_monterrey.estacion import Estacion
-from red_monterrey.red import Red
-from red_monterrey.heuristica import Heuristica, calcular_vel_max
-from coordenadas import COORDENADAS
-from a_estrella import a_estrella
-from PySide6.QtWidgets import (QApplication, QComboBox, QPushButton, QTextEdit)
-from PySide6.QtUiTools import QUiLoader
-from PySide6.QtCore import (QFile, QObject)
+from pathlib                    import Path
+from red_init                   import construirred
+from red_monterrey.estacion     import Estacion
+from red_monterrey.red          import Red
+from red_monterrey.heuristica   import Heuristica, calcular_vel_max
+from coordenadas                import COORDENADAS
+from a_estrella                 import a_estrella
+from PySide6.QtWidgets          import (QApplication, QComboBox, QPushButton, QTextEdit)
+from PySide6.QtUiTools          import QUiLoader
+from PySide6.QtCore             import (QFile, QObject)
 
 app = QApplication(sys.argv)
 # cargamos interfaz
@@ -62,12 +62,12 @@ estaciones = {
 }
 
 #conectamos componentes
-boton_calcular = ventana.findChild(QPushButton, "boton_Calcular")
-boton_limpiar = ventana.findChild( QPushButton, "boton_Limpiar")
-est_origen = ventana.findChild(QComboBox, "est_Origen")
-est_destino = ventana.findChild(QComboBox, "est_Destino")
-combo_criterio= ventana.findChild(QComboBox,"boton_Criterio")
-result = ventana.findChild(QTextEdit, "txt_Resultado")
+boton_calcular  = ventana.findChild(QPushButton, "boton_Calcular")
+boton_limpiar   = ventana.findChild(QPushButton, "boton_Limpiar")
+est_origen      = ventana.findChild(QComboBox, "est_Origen")
+est_destino     = ventana.findChild(QComboBox, "est_Destino")
+combo_criterio  = ventana.findChild(QComboBox,"boton_Criterio")
+result          = ventana.findChild(QTextEdit, "txt_Resultado")
 
 def calcular_ruta():
     if (est_origen.currentIndex() == 0 or est_destino.currentIndex() == 0):

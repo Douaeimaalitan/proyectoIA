@@ -22,10 +22,3 @@ class Red:
     def agregarTrasbordo(self, estacion, linea1, linea2, tiempo):
         self.trasbordos[(estacion, linea1, linea2)] = tiempo
         self.trasbordos[(estacion, linea2, linea1)] = tiempo
-    def __str__(self):
-        lineas = []
-        for estacion in sorted(self.estaciones, key=lambda e: e.nombre):
-            lineas.append(f"{estacion}:")
-            for con in sorted(self.conexiones[estacion], key=lambda c: c.est2.nombre):
-                lineas.append(f"  -> {con.est2} ({con.linea}, {con.tiempo} min)")
-        return "\n".join(lineas)

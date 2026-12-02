@@ -17,16 +17,16 @@ from red_monterrey.heuristica import Heuristica
 # Algoritmo A*(origen, destino, red, h)
 def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica):
     # Datos
-    abiertos = [] 
-    cerrados = set()
-    g = {} 
-    padres = {} 
-    contador = count()
+    abiertos    = [] 
+    cerrados    = set()
+    g           = {} 
+    padres      = {} 
+    contador    = count()
     
     # Inicializacion
-    inicio = (origen,None)                 # Estado origen
-    g[inicio] = 0                             # Coste inicial
-    h_inicio = h.funcionH(origen,destino)    # Calculamos su heuristica
+    inicio      = (origen,None)                 # Estado origen
+    g[inicio]   = 0                             # Coste inicial
+    h_inicio    = h.funcionH(origen,destino)    # Calculamos su heuristica
 
     heapq.heappush(abiertos, (h_inicio, h_inicio, next(contador), inicio))
     
@@ -41,10 +41,10 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
         for conexion in red.conexiones[actual[0]]:
             # Datos del estado
             extremo = conexion.est2
-            linea = conexion.linea
-            tiempo = conexion.tiempo
-            vecino = (extremo, linea)
-            peso = g[actual] + tiempo
+            linea   = conexion.linea
+            tiempo  = conexion.tiempo
+            vecino  = (extremo, linea)
+            peso    = g[actual] + tiempo
             
             # Caso de transbordo -> sumamos el tiempo de transbordo al peso
             if actual[1] is not None and linea != actual[1]:
