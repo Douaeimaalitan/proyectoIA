@@ -186,6 +186,6 @@ red_transbordos = construirred(PENALIZACION)
 # La heuristica de la red
 h = Heuristica(COORDENADAS, calcular_vel_max(red, COORDENADAS))
 
-# Mostrar ventana
+# Mostramos la ventana de la interfaz
 ventana.show()
 sys.exit(app.exec())
