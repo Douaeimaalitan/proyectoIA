@@ -1415,24 +1415,11 @@ border-radius: 15px;
      </property>
     </item>
    </widget>
-   <widget class="QCheckBox" name="chkAccesible">
-    <property name="geometry">
-     <rect>
-      <x>10</x>
-      <y>230</y>
-      <width>200</width>
-      <height>24</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Ruta accesible</string>
-    </property>
-   </widget>
    <widget class="QPushButton" name="boton_Calcular">
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>280</y>
+      <y>240</y>
       <width>200</width>
       <height>36</height>
      </rect>
@@ -1445,7 +1432,7 @@ border-radius: 15px;
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>325</y>
+      <y>285</y>
       <width>200</width>
       <height>30</height>
      </rect>
@@ -1458,9 +1445,9 @@ border-radius: 15px;
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>375</y>
+      <y>335</y>
       <width>200</width>
-      <height>270</height>
+      <height>310</height>
      </rect>
     </property>
    </widget>
@@ -2322,7 +2309,6 @@ border-radius: 15px;
    <zorder>est_Destino</zorder>
    <zorder>lblCriterio</zorder>
    <zorder>boton_Criterio</zorder>
-   <zorder>chkAccesible</zorder>
    <zorder>boton_Calcular</zorder>
    <zorder>boton_Limpiar</zorder>
    <zorder>txt_Resultado</zorder>
