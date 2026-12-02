@@ -1,6 +1,16 @@
 from red_monterrey.estacion import Estacion
-# coordenadas de las estaciones cada estacion tiene un par(latitud,longitud) en grados decimales sacadas de google maps 
-COORDENADAS ={
+
+# Archivo: coordenadas.py
+# Grupo 117: Santiago Perez Dos Anjos (Coordinador)
+#            Laura Maria Perez Nuñez
+#            Douae Imaalitan
+#            Samuel Muñoz-Guerra Gomez
+#            Gonzalo Aroca Alvarez-Palencia
+#            Daniela Arango Montes
+# Variable global COORDENADAS. Las coordenadas de cada estacion
+
+# Coordenadas de las estaciones cada estacion tiene un par(latitud,longitud) en grados decimales sacadas de google maps 
+COORDENADAS = {
     Estacion("TALLERES"): (25.75562776463228, -100.355752946469),
     Estacion("SAN BERNABÉ"): (25.748622498629498, -100.36162838115901),
     Estacion("UNIDAD MODELO"): (25.741664199123225, -100.35461013327595),
