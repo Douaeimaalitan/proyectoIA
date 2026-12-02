@@ -53,11 +53,12 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
                 
             # Si el no esta en cerrados y tiene un coste, se analiza
             if vecino not in cerrados:
-                if g[vecino] is not None or peso < g[vecino]:
+                if vecino not in g or peso < g[vecino]:
                     g[vecino] = peso
                     padres[vecino] = actual
                     valor_h = h.funcionH(extremo, destino)
                     f = peso + valor_h
+                    heapq.heappush(abiertos, (f, valor_h, next(contador), vecino))
                 
     # Caso no se encontró camino posible -> None con coste infinito
     return None, float("inf") 
