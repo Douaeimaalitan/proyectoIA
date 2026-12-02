@@ -1,5 +1,4 @@
 import heapq
-from itertools import count
 from red_monterrey.estacion import Estacion
 from red_monterrey.conexion import Conexion
 from red_monterrey.red import Red
@@ -14,51 +13,53 @@ from red_monterrey.heuristica import Heuristica
 #            Daniela Arango Montes
 # Contiene el algoritmo completo de busqueda de grafos de la red de Monterrey, asi como las funciones auxiliares
 
-# Algoritmo A*(origen, destino, red, h)
+# Algoritmo A* (origen, destino, red, h)
 def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica):
-    # Datos
-    abiertos    = [] 
-    cerrados    = set()
-    g           = {} 
-    padres      = {} 
-    contador    = count()
+    # Datos: cola de prioridad abiertos, diccionarios g y padres, conjunto cerrados, y desempatador fifo
+    abiertos = [] 
+    cerrados = set()
+    g = {} 
+    padres = {} 
+    fifo = 0
     
     # Inicializacion
-    inicio      = (origen,None)                 # Estado origen
-    g[inicio]   = 0                             # Coste inicial
-    h_inicio    = h.funcionH(origen,destino)    # Calculamos su heuristica
+    inicio = (origen,None) # Estado origen
+    g[inicio] = 0 # Coste inicial
+    h_inicio = h.funcionH(origen,destino) # Calculamos su heuristica
 
-    heapq.heappush(abiertos, (h_inicio, h_inicio, next(contador), inicio))
+    heapq.heappush(abiertos, (h_inicio, h_inicio, fifo, inicio))
     
     while abiertos:
         # Nodo con menor f
-        f_actual, h_actual, _, actual = heapq.heappop(abiertos) 
+        f_actual, h_actual, fifo_actual, actual = heapq.heappop(abiertos) 
         
         # Caso nodo actual es el destino -> Fin búsqueda -> return de camino + coste
-        if actual[0] == destino: return reconstruir_camino(padres, actual), g[actual] 
+        if actual[0] == destino: 
+            return reconstruir_camino(padres, actual), g[actual] 
         cerrados.add(actual) 
         
         for conexion in red.conexiones[actual[0]]:
             # Datos del estado
             extremo = conexion.est2
-            linea   = conexion.linea
-            tiempo  = conexion.tiempo
-            vecino  = (extremo, linea)
-            peso    = g[actual] + tiempo
+            linea = conexion.linea
+            tiempo = conexion.tiempo
+            vecino = (extremo, linea)
+            peso = g[actual] + tiempo
             
             # Caso de transbordo -> sumamos el tiempo de transbordo al peso
             if actual[1] is not None and linea != actual[1]:
                 clave   = (actual[0], actual[1], linea)
                 peso    = peso + red.trasbordos[clave]
                 
-            # Si el no esta en cerrados y tiene un coste, se analiza
+            # Si el vecino no esta en cerrados y tiene un coste, se analiza
             if vecino not in cerrados:
                 if vecino not in g or peso < g[vecino]:
                     g[vecino] = peso
                     padres[vecino] = actual
                     valor_h = h.funcionH(extremo, destino)
                     f = peso + valor_h
-                    heapq.heappush(abiertos, (f, valor_h, next(contador), vecino))
+                    fifo += 1
+                    heapq.heappush(abiertos, (f, valor_h, fifo, vecino))
                 
     # Caso no se encontró camino posible -> None con coste infinito
     return None, float("inf") 
