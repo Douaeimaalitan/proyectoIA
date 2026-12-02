@@ -10,55 +10,57 @@ from PySide6.QtWidgets          import (QApplication, QComboBox, QPushButton, QT
 from PySide6.QtUiTools          import QUiLoader
 from PySide6.QtCore             import (QFile, QObject)
 
-app = QApplication(sys.argv)
-# cargamos interfaz
-ruta_mapa = Path(__file__).resolve().parent / "metro.ui"
-fich = QFile(str(ruta_mapa))
-if not fich.open(QFile.ReadOnly):
-    raise RuntimeError("No se pudo abrir fichero")
+app         = QApplication(sys.argv)
+
+# Cargamos interfaz
+ruta_mapa   = Path(__file__).resolve().parent / "metro.ui"
+fich        = QFile(str(ruta_mapa))
+
+# Case ERROR
+if not fich.open(QFile.ReadOnly): raise RuntimeError("No se pudo abrir fichero")
 ventana = QUiLoader().load(fich)
 fich.close()
-#cargamos estaciones
+
 
 estaciones = {
-    "boton_Talleres": "TALLERES",
-    "boton_SanBernabe": "SAN BERNABÉ",
-    "boton_UnidadModelo": "UNIDAD MODELO",
-    "boton_Aztlan": "AZTLÁN",
-    "boton_Penitenciaria": "PENITENCIARÍA",
-    "boton_AlfonsoReyes": "ALFONSO REYES",
-    "boton_Mitras": "MITRAS",
-    "boton_SimonBolivar": "SIMÓN BOLÍVAR",
-    "boton_Hospital": "HOSPITAL",
-    "boton_Edison": "EDISON",
-    "boton_Central": "CENTRAL",
-    "boton_Cuauhtemoc": "CUAUHTÉMOC",
-    "boton_DelGolfo": "DEL GOLFO",
-    "boton_FelixUGomez": "FÉLIX U. GÓMEZ",
-    "boton_YGriega": "Y GRIEGA",
-    "boton_ParqueFundidora": "PARQUE FUNDIDORA",
-    "boton_EloyCavazos": "ELOY CAVAZOS",
-    "boton_LerdoDeTejeda": "LERDO DE TEJEDA",
-    "boton_Exposicion": "EXPOSICIÓN",
-    "boton_Sendero": "SENDERO",
-    "boton_SantiagoTapia": "SANTIAGO TAPIA",
-    "boton_SanNicolas": "SAN NICOLÁS",
-    "boton_Anahuac": "ANÁHUAC",
-    "boton_Universidad": "UNIVERSIDAD",
-    "boton_NinosHeroes": "NIÑOS HÉROES",
-    "boton_Regina": "REGINA",
-    "boton_GralAnaya": "GENERAL ANAYA",
-    "boton_Alameda": "ALAMEDA",
-    "boton_Fundadores": "FUNDADORES",
-    "boton_PadreMier": "PADRE MIER",
-    "boton_GralIZaragoza": "GENERAL I. ZARAGOZA",
-    "boton_SantaLucia": "SANTA LUCÍA",
-    "boton_ColObrera": "COLONIA OBRERA",
-    "boton_Metalurgicos": "METALÚRGICOS",
-    "boton_ColModerna": "COLONIA MODERNA",
-    "boton_RuizCortines": "RUIZ CORTINES",
-    "boton_LosAngeles": "LOS ÁNGELES",
-    "boton_HospitalMetropolitano": "HOSPITAL METROPOLITANO"
+    "boton_Talleres"                : "TALLERES",
+    "boton_SanBernabe"              : "SAN BERNABÉ",
+    "boton_UnidadModelo"            : "UNIDAD MODELO",
+    "boton_Aztlan"                  : "AZTLÁN",
+    "boton_Penitenciaria"           : "PENITENCIARÍA",
+    "boton_AlfonsoReyes"            : "ALFONSO REYES",
+    "boton_Mitras"                  : "MITRAS",
+    "boton_SimonBolivar"            : "SIMÓN BOLÍVAR",
+    "boton_Hospital"                : "HOSPITAL",
+    "boton_Edison"                  : "EDISON",
+    "boton_Central"                 : "CENTRAL",
+    "boton_Cuauhtemoc"              : "CUAUHTÉMOC",
+    "boton_DelGolfo"                : "DEL GOLFO",
+    "boton_FelixUGomez"             : "FÉLIX U. GÓMEZ",
+    "boton_YGriega"                 : "Y GRIEGA",
+    "boton_ParqueFundidora"         : "PARQUE FUNDIDORA",
+    "boton_EloyCavazos"             : "ELOY CAVAZOS",
+    "boton_LerdoDeTejeda"           : "LERDO DE TEJEDA",
+    "boton_Exposicion"              : "EXPOSICIÓN",
+    "boton_Sendero"                 : "SENDERO",
+    "boton_SantiagoTapia"           : "SANTIAGO TAPIA",
+    "boton_SanNicolas"              : "SAN NICOLÁS",
+    "boton_Anahuac"                 : "ANÁHUAC",
+    "boton_Universidad"             : "UNIVERSIDAD",
+    "boton_NinosHeroes"             : "NIÑOS HÉROES",
+    "boton_Regina"                  : "REGINA",
+    "boton_GralAnaya"               : "GENERAL ANAYA",
+    "boton_Alameda"                 : "ALAMEDA",
+    "boton_Fundadores"              : "FUNDADORES",
+    "boton_PadreMier"               : "PADRE MIER",
+    "boton_GralIZaragoza"           : "GENERAL I. ZARAGOZA",
+    "boton_SantaLucia"              : "SANTA LUCÍA",
+    "boton_ColObrera"               : "COLONIA OBRERA",
+    "boton_Metalurgicos"            : "METALÚRGICOS",
+    "boton_ColModerna"              : "COLONIA MODERNA",
+    "boton_RuizCortines"            : "RUIZ CORTINES",
+    "boton_LosAngeles"              : "LOS ÁNGELES",
+    "boton_HospitalMetropolitano"   : "HOSPITAL METROPOLITANO"
 }
 
 #conectamos componentes
@@ -70,29 +72,44 @@ combo_criterio  = ventana.findChild(QComboBox,"boton_Criterio")
 result          = ventana.findChild(QTextEdit, "txt_Resultado")
 
 def calcular_ruta():
+    # Case: origen o destino no seleccionado
     if (est_origen.currentIndex() == 0 or est_destino.currentIndex() == 0):
         result.setPlainText("Selecciona origen y destino.")
         return
     origen = est_origen.currentText()
     destino = est_destino.currentText()
+    
+    # Case: origen y destino coinciden
     if (origen == destino):
         result.setPlainText("Coincide el destino con el origen")
         return
     o = Estacion(origen.upper())
     d = Estacion(destino.upper())
-    if combo_criterio.currentText()== "Menos transbordos":
-        ruta,coste=a_estrella(o,d,red_transbordos,h)
-        num_transb= int(coste // PENALIZACION)
-        tiempo = coste - num_transb *(PENALIZACION - TIEMPO_TRANSBORDO)
+    
+    # General case: calculamos ruta con A*
+    
+    # Case: calculamos ruta con A* por transbordos
+    if combo_criterio.currentText() == "Menos transbordos":
+        ruta,coste  = a_estrella(o,d,red_transbordos,h)
+        num_transb  = int(coste // PENALIZACION)
+        tiempo      = coste - num_transb *(PENALIZACION - TIEMPO_TRANSBORDO)
+        
+    # Case: calculamos ruta con A* por tiempo
     else:
         ruta, tiempo = a_estrella(o, d, red, h)
         num_transb= None
+        
+    # Case: no hay ruta entre origen y destino
     if ruta is None:
         result.setPlainText("No hay ruta entre esas estaciones")
         return
+    
+    # Mostrar resultado
     texto_result= (f"Origen: {origen}\nDestino: {destino}\n\n"
                    f"Ruta: {' -> '.join(str(estacion).title() for estacion in ruta)}\n\n"
                    f"Tiempo: {tiempo} minutos")
+    
+    # Case: si se calculo por transbordos, mostramos el numero de transbordos
     if num_transb is not None:
         texto_result += f"\nTransbordos: {num_transb}"
     result.setPlainText(texto_result)
@@ -100,10 +117,13 @@ def calcular_ruta():
 #rellenamos los botones
 nombres_est = [n.title() for n in estaciones.values()]
 nombres_est.sort()
+
 est_origen.clear()
 est_destino.clear()
+
 est_origen.addItem("Seleccionar origen")
 est_origen.addItems(nombres_est)
+
 est_destino.addItem("Seleccionar destino")
 est_destino.addItems(nombres_est)
 
@@ -120,32 +140,32 @@ def seleccionar_estacion(est):
 
 class ReceptorBotones(QObject):
     def pulsar_boton(self):
-        boton = self.sender() #sender permite saber que componente ha provocado una accion
-        nombre_boton = boton.objectName()
+        boton           = self.sender() #sender permite saber que componente ha provocado una accion
+        nombre_boton    = boton.objectName()
         nombre_estacion = estaciones[nombre_boton]
         seleccionar_estacion(nombre_estacion.title())
 
 recep = ReceptorBotones()
 for nombre_boton in estaciones:
     boton = ventana.findChild(QPushButton, nombre_boton)
-    if boton is not None:
-        boton.clicked.connect(recep.pulsar_boton)
+    # Case: si el boton no existe, no conectamos
+    if boton is not None: boton.clicked.connect(recep.pulsar_boton)
 
 def limpiar():
     est_origen.setCurrentIndex(0)
     est_destino.setCurrentIndex(0)
     result.clear()
-#
+
 boton_calcular.clicked.connect(calcular_ruta)
 boton_limpiar.clicked.connect(limpiar)
-#iniciamos red
-TIEMPO_TRANSBORDO=2
-PENALIZACION=1000
-red = construirred(TIEMPO_TRANSBORDO)
-red_transbordos=construirred(PENALIZACION)
 
-h = Heuristica(COORDENADAS, calcular_vel_max(red, COORDENADAS))
+# Inicializamosred
+TIEMPO_TRANSBORDO   = 2
+PENALIZACION        = 1000
+red                 = construirred(TIEMPO_TRANSBORDO)
+red_transbordos     = construirred(PENALIZACION)
+h                   = Heuristica(COORDENADAS, calcular_vel_max(red, COORDENADAS))
 
-
+# Mostrar ventana
 ventana.show()
 sys.exit(app.exec())
