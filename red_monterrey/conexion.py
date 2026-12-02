@@ -19,11 +19,8 @@ class Conexion:
     def __eq__(self, otro): # Funcion equals: compara dos conexiones
         return isinstance(otro, Conexion) and self.est1 == otro.est1 and self.est2 == otro.est2 and self.linea == otro.linea and self.tiempo == otro.tiempo
 
-    def __hash__(self):
+    def __hash__(self): # Funcion hash: permite manejar los objetos en estructuras de datos
         return hash((self.est1, self.est2, self.linea, self.tiempo))
-    def __str__(self):
+        
+    def __str__(self): # Funcion str: muestra la conexion como cadena de texto
         return f"{self.est1} -> {self.est2} ({self.linea}, {self.tiempo} min)"
-    def __repr__(self):
-        return f"Conexion({self.est1!r}, {self.est2!r}, {self.linea!r}, {self.tiempo!r})"
-        # el !r es para diferenciar un string de un número (3 vs '3') y se ven mejor los errores.
-        # SOLO PARA NOSOTROS; LUEGO BORRAR, los mensajes usar el str
