@@ -48,8 +48,8 @@ def a_estrella(origen : Estacion, destino : Estacion, red : Red, h : Heuristica)
             
             # Caso de transbordo -> sumamos el tiempo de transbordo al peso
             if actual[1] is not None and linea != actual[1]:
-                clave   = (actual[0], actual[1], linea)
-                peso    = peso + red.trasbordos[clave]
+                clave = (actual[0], actual[1], linea)
+                peso = peso + red.trasbordos[clave]
                 
             # Si el vecino no esta en cerrados y tiene un coste, se analiza
             if vecino not in cerrados:
